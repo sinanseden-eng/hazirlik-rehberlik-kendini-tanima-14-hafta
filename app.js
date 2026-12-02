@@ -5,7 +5,6 @@ const lesson = document.querySelector("#lesson");
 const home = document.querySelector("#home");
 const start = document.querySelector("#start-tour");
 const progress = document.querySelector("#progress");
-const pageNumber = document.querySelector("#page-number");
 const tablist = document.querySelector(".tabs");
 const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
 const pages = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
@@ -85,7 +84,6 @@ function goTo(index, focusHeading = false) {
     dots[i].classList.toggle("current", active);
   });
   progress.textContent = "Bölüm " + (current + 1) + " / " + tabs.length;
-  pageNumber.textContent = "— " + (current + 2) + " —";
   previous.disabled = current === 0;
   next.disabled = current === tabs.length - 1;
   renderTimer();
@@ -93,7 +91,7 @@ function goTo(index, focusHeading = false) {
   if (focusHeading) pages[current].querySelector("h2").focus();
 }
 
-function showBook() {
+function startLesson() {
   cover.hidden = true;
   lesson.hidden = false;
   home.hidden = false;
@@ -102,7 +100,7 @@ function showBook() {
   tabs[current].focus();
 }
 
-start.addEventListener("click", showBook);
+start.addEventListener("click", startLesson);
 home.addEventListener("click", () => {
   pauseTimer();
   lesson.hidden = true;
@@ -140,7 +138,7 @@ document.addEventListener("keydown", (event) => {
 
   if (event.key === "ArrowRight") {
     event.preventDefault();
-    if (lesson.hidden) showBook();
+    if (lesson.hidden) startLesson();
     else goTo(current + 1, true);
   }
   if (event.key === "ArrowLeft" && !lesson.hidden) {

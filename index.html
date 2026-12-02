@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#301b31">
-  <meta name="description" content="Hazırlık rehberlik dersi için kişisel değerler konulu 40 dakikalık etkileşimli dijital kitap.">
+  <meta name="theme-color" content="#ffd468">
+  <meta name="description" content="Hazırlık rehberlik dersi için kişisel değerler konulu 40 dakikalık, çizgi roman temalı etkileşimli ders.">
   <title>Değer Pusulam · Hazırlık Rehberlik</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
+    <span class="brand"><span aria-hidden="true">✦</span> Değer Pusulam</span>
     <span class="course">Hazırlık Rehberlik <span>·</span> 14. Hafta</span>
     <button id="home" class="pill" type="button" hidden>← Kapağa dön</button>
     <span id="progress" class="progress" hidden>Bölüm 1 / 4</span>
@@ -19,18 +20,20 @@
   <main class="scene">
     <section id="cover" class="cover" aria-labelledby="cover-title">
       <div class="cover-card">
-        <p class="cover-meta">Kendini Tanıma <span>·</span> 40 dakikalık ders</p>
-        <div class="compass" aria-hidden="true"><span>✦</span></div>
-        <h1 id="cover-title">Değer <em>Pusulam</em></h1>
-        <p class="cover-lede">Zor bir seçimle karşılaştığında sana ne yol gösterir?</p>
-        <ul class="cover-route" aria-label="Ders akışı">
-          <li>Keşfetme <span>8 dk</span></li>
-          <li>İlişkilendirme <span>9 dk</span></li>
-          <li>Alıştırma <span>17 dk</span></li>
-          <li>Yansıma <span>6 dk</span></li>
-        </ul>
-        <button id="start-tour" class="primary" type="button">Kitabı aç <span aria-hidden="true">→</span></button>
-        <noscript><p>Kitabı açmak için tarayıcınızda JavaScript’i etkinleştirin.</p></noscript>
+        <div class="cover-copy">
+          <p class="cover-meta">Kendini Tanıma · 40 dakika</p>
+          <h1 id="cover-title">Değer <em>Pusulam</em></h1>
+          <p class="cover-lede">Zor bir seçimle karşılaştığında sana ne yol gösterir?</p>
+          <ul class="cover-route" aria-label="Ders akışı">
+            <li>Keşfetme <span>8 dk</span></li>
+            <li>İlişkilendirme <span>9 dk</span></li>
+            <li>Alıştırma <span>17 dk</span></li>
+            <li>Yansıma <span>6 dk</span></li>
+          </ul>
+          <button id="start-tour" class="primary" type="button">Derse başla <span aria-hidden="true">→</span></button>
+          <noscript><p>Derse başlamak için tarayıcınızda JavaScript’i etkinleştirin.</p></noscript>
+        </div>
+        <img class="cover-art" src="gorseller/cizgi-roman/takim-1.webp" alt="Bir okul basketbol maçında potaya atış yapan öğrenci" width="520" height="520" fetchpriority="high">
       </div>
     </section>
 
@@ -38,8 +41,7 @@
       <div class="book">
         <div class="spread">
           <aside class="page-left">
-            <div class="contents-head"><span>İçindekiler</span><span>40 dk</span></div>
-            <div class="tabs" role="tablist" aria-label="Ders bölümleri" aria-orientation="vertical">
+            <div class="tabs" role="tablist" aria-label="Ders bölümleri">
               <button id="tab-kesfetme" class="tab apricot" type="button" role="tab" aria-controls="kesfetme" aria-selected="true" data-minutes="8">
                 <span class="tab-number" aria-hidden="true">01</span><span>Keşfetme</span><small>8 dk</small>
               </button>
@@ -72,7 +74,6 @@
                 <li>Olumlu değerleri kullanarak gelişmek için atabileceğin adımları keşfetmek.</li>
               </ul>
             </details>
-            <span class="page-number left-number" aria-hidden="true">— 1 —</span>
           </aside>
 
           <div class="page-right">
@@ -220,6 +221,130 @@
                 <h2 tabindex="-1">Zor kararlar, kısa skeçler</h2>
               </header>
               <div class="page-content" tabindex="0" role="region" aria-label="Alıştırma etkinliği">
+                <div class="scenario-buttons" role="group" aria-label="Grup senaryoları">
+                  <button type="button" data-case="case-1" aria-controls="case-1" aria-pressed="true">1 · Takım</button>
+                  <button type="button" data-case="case-2" aria-controls="case-2" aria-pressed="false">2 · Eve dönüş</button>
+                  <button type="button" data-case="case-3" aria-controls="case-3" aria-pressed="false">3 · Dışlanma</button>
+                  <button type="button" data-case="case-4" aria-controls="case-4" aria-pressed="false">4 · Kantin</button>
+                </div>
+                <article id="case-1" class="scenario" data-scenario>
+                  <h3>Şampiyonluk maçı</h3>
+                  <ol class="comic-strip" aria-label="Şampiyonluk maçı çizgi roman kareleri" role="list">
+                    <li>
+                      <figure>
+                        <img src="gorseller/cizgi-roman/takim-1.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                        <figcaption>Takımınız finale çıktı.</figcaption>
+                      </figure>
+                    </li>
+                    <li>
+                      <figure>
+                        <img src="gorseller/cizgi-roman/takim-2.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                        <figcaption>Arkadaşın İngilizce projesini senin yapmanı istiyor.</figcaption>
+                      </figure>
+                    </li>
+                    <li>
+                      <figure>
+                        <img src="gorseller/cizgi-roman/takim-3.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                        <figcaption>Geçer not alamazsa finalde oynayamayabilir.</figcaption>
+                      </figure>
+                    </li>
+                  </ol>
+                  <details class="scenario-text">
+                    <summary>Senaryoyu metin olarak oku</summary>
+                    <p>Basketbol takımınız finale çıktı. Takımın en iyi oyuncusu, İngilizce projesinden geçer not alamazsa maçta oynayamayabilir. Projeyi onun yerine yapmanı istiyor. Ne yaparsın?</p>
+                  </details>
+                </article>
+                <article id="case-2" class="scenario" data-scenario hidden>
+                  <h3>Eve nasıl dönersiniz?</h3>
+                  <ol class="comic-strip" aria-label="Eve nasıl dönersiniz? çizgi roman kareleri" role="list">
+                    <li>
+                      <figure>
+                        <img src="gorseller/cizgi-roman/eve-donus-1.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                        <figcaption>Okul partisi bitti. Eve dönmeye hazırlanıyorsunuz.</figcaption>
+                      </figure>
+                    </li>
+                    <li>
+                      <figure>
+                        <img src="gorseller/cizgi-roman/eve-donus-2.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                        <figcaption>Bir öğrenci ikinizi arabayla eve bırakmayı teklif ediyor.</figcaption>
+                      </figure>
+                    </li>
+                    <li>
+                      <figure>
+                        <img src="gorseller/cizgi-roman/eve-donus-3.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                        <figcaption>Onun alkol almış olabileceğinden şüpheleniyorsunuz.</figcaption>
+                      </figure>
+                    </li>
+                  </ol>
+                  <details class="scenario-text">
+                    <summary>Senaryoyu metin olarak oku</summary>
+                    <p>Bir okul partisinin sonunda, beğendiğin bir öğrenci seni ve arkadaşını arabayla eve bırakmayı teklif ediyor. O akşam alkol almış olabileceğini düşünüyorsun. Nasıl bir karar verirsin ve bunu nasıl söylersin?</p>
+                  </details>
+                </article>
+                <article id="case-3" class="scenario" data-scenario hidden>
+                  <h3>Habersiz bırakılan arkadaş</h3>
+                  <ol class="comic-strip" aria-label="Habersiz bırakılan arkadaş çizgi roman kareleri" role="list">
+                    <li>
+                      <figure>
+                        <img src="gorseller/cizgi-roman/dislanma-1.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                        <figcaption>Hepiniz aynı arkadaş grubundasınız.</figcaption>
+                      </figure>
+                    </li>
+                    <li>
+                      <figure>
+                        <img src="gorseller/cizgi-roman/dislanma-2.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                        <figcaption>Bazı arkadaşların buluşma planını ondan gizliyor.</figcaption>
+                      </figure>
+                    </li>
+                    <li>
+                      <figure>
+                        <img src="gorseller/cizgi-roman/dislanma-3.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                        <figcaption>Onun grupta olmasını istiyorsun. Ne söyleyeceksin?</figcaption>
+                      </figure>
+                    </li>
+                  </ol>
+                  <details class="scenario-text">
+                    <summary>Senaryoyu metin olarak oku</summary>
+                    <p>Arkadaş grubunda sessiz ve farklı giyinen biri var. Diğerleri onu dışlamaya ve buluşmaları ondan gizlemeye başladı. Onun grupta olmasından memnunsun. Ne yaparsın ve arkadaşlarına ne söylersin?</p>
+                  </details>
+                </article>
+                <article id="case-4" class="scenario" data-scenario hidden>
+                  <h3>Kalabalık kantin</h3>
+                  <ol class="comic-strip" aria-label="Kalabalık kantin çizgi roman kareleri" role="list">
+                    <li>
+                      <figure>
+                        <img src="gorseller/cizgi-roman/kantin-1.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                        <figcaption>Teneffüste okul kantini kalabalık.</figcaption>
+                      </figure>
+                    </li>
+                    <li>
+                      <figure>
+                        <img src="gorseller/cizgi-roman/kantin-2.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                        <figcaption>Arkadaşının bir ürünü ödemeden cebine koyduğunu görüyorsun.</figcaption>
+                      </figure>
+                    </li>
+                    <li>
+                      <figure>
+                        <img src="gorseller/cizgi-roman/kantin-3.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                        <figcaption>Senden bu durumu kimseye söylememeni istiyor.</figcaption>
+                      </figure>
+                    </li>
+                  </ol>
+                  <details class="scenario-text">
+                    <summary>Senaryoyu metin olarak oku</summary>
+                    <p>Bir arkadaşının kantinden bir şeyleri ödemeden cebine koyduğunu gördün. Kimseye söylememeni istiyor. Arkadaşlığınızın zarar görmesinden endişelisin. Ne yaparsın?</p>
+                  </details>
+                </article>
+                <div class="comic-question">
+                  <h3>Siz ne yapardınız?</h3>
+                  <p>Grubunuzla hikâyenin sonunu belirleyin ve kararınıza yön veren değerleri canlandırın.</p>
+                </div>
+                <div class="steps">
+                  <div class="step"><b>7 dk · Hazırlanın</b><p>Grubunuzun senaryosunu açıp birlikte okuyun. Ne yapacağınıza ve buna hangi değerlerin yön verdiğine karar verin. Her grup üyesi bir rol alsın.</p></div>
+                  <div class="step"><b>6 dk · Canlandırın</b><p>Sıranız geldiğinde skeçinizi en fazla bir dakikada canlandırın. Sonunda kararınıza yön veren değerleri açıklayın.</p></div>
+                  <div class="step"><b>4 dk · Değerlendirin</b><p>Arkadaşlarınızın skeçlerini izleyin. Hangi karar zordu? Hangi değer davranışa yansıdı? Siz olsaydınız ne yapardınız?</p></div>
+                </div>
+                <p class="hint">Gerekçenizi şu cümleyle kurun. “Biz … yapmaya karar verdik, çünkü … bizim için önemli.”</p>
                 <div class="attachment">
                   <a class="attachment-open" href="ekler/alistirma-senaryo-kartlari.pdf" target="_blank" rel="noopener">
                     <span>Alıştırma · Senaryo Kartları</span>
@@ -227,34 +352,6 @@
                   </a>
                   <a class="attachment-download" href="ekler/alistirma-senaryo-kartlari.pdf" download aria-label="Senaryo kartları PDF dosyasını indir">↓ İndir</a>
                 </div>
-                <div class="steps">
-                  <div class="step"><b>7 dk · Hazırlanın</b><p>Grubunuzun senaryosunu açıp birlikte okuyun. Ne yapacağınıza ve buna hangi değerlerin yön verdiğine karar verin. Her grup üyesi bir rol alsın.</p></div>
-                  <div class="step"><b>6 dk · Canlandırın</b><p>Sıranız geldiğinde skeçinizi en fazla bir dakikada canlandırın. Sonunda kararınıza yön veren değerleri açıklayın.</p></div>
-                  <div class="step"><b>4 dk · Değerlendirin</b><p>Arkadaşlarınızın skeçlerini izleyin. Hangi karar zordu? Hangi değer davranışa yansıdı? Siz olsaydınız ne yapardınız?</p></div>
-                </div>
-                <div class="scenario-buttons" role="group" aria-label="Grup senaryoları">
-                  <button type="button" data-case="case-1" aria-controls="case-1" aria-pressed="true">1 · Takım</button>
-                  <button type="button" data-case="case-2" aria-controls="case-2" aria-pressed="false">2 · Eve dönüş</button>
-                  <button type="button" data-case="case-3" aria-controls="case-3" aria-pressed="false">3 · Dışlanma</button>
-                  <button type="button" data-case="case-4" aria-controls="case-4" aria-pressed="false">4 · Kantin</button>
-                </div>
-                <div id="case-1" class="brief scenario" data-scenario>
-                  <h3>Şampiyonluk maçı</h3>
-                  <p>Basketbol takımınız finale çıktı. Takımın en iyi oyuncusu, İngilizce projesinden geçer not alamazsa maçta oynayamayabilir. Projeyi onun yerine yapmanı istiyor. Ne yaparsın?</p>
-                </div>
-                <div id="case-2" class="brief scenario" data-scenario hidden>
-                  <h3>Eve nasıl dönersiniz?</h3>
-                  <p>Bir okul partisinin sonunda, beğendiğin bir öğrenci seni ve arkadaşını arabayla eve bırakmayı teklif ediyor. O akşam alkol almış olabileceğini düşünüyorsun. Nasıl bir karar verirsin ve bunu nasıl söylersin?</p>
-                </div>
-                <div id="case-3" class="brief scenario" data-scenario hidden>
-                  <h3>Habersiz bırakılan arkadaş</h3>
-                  <p>Arkadaş grubunda sessiz ve farklı giyinen biri var. Diğerleri onu dışlamaya ve buluşmaları ondan gizlemeye başladı. Onun grupta olmasından memnunsun. Ne yaparsın ve arkadaşlarına ne söylersin?</p>
-                </div>
-                <div id="case-4" class="brief scenario" data-scenario hidden>
-                  <h3>Kalabalık kantin</h3>
-                  <p>Bir arkadaşının kantinden bir şeyleri ödemeden cebine koyduğunu gördün. Kimseye söylememeni istiyor. Arkadaşlığınızın zarar görmesinden endişelisin. Ne yaparsın?</p>
-                </div>
-                <p class="hint">Gerekçenizi şu cümleyle kurun. “Biz … yapmaya karar verdik, çünkü … bizim için önemli.”</p>
               </div>
             </section>
 
@@ -280,19 +377,16 @@
                 <p class="hint">Yanıtlarını buraya veya kâğıda yazabilirsin. Ekrandaki yanıtlar tarayıcı yenilendiğinde silinir.</p>
               </div>
             </section>
-
-            <span class="page-number right-number" id="page-number" aria-hidden="true">— 2 —</span>
           </div>
         </div>
       </div>
 
-      <nav class="page-controls" aria-label="Sayfa çevirme">
+      <nav class="page-controls" aria-label="Bölümler arasında gezinme">
         <button id="prev" type="button" disabled>← <span>Önceki</span></button>
         <div id="dots" class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
         <button id="next" type="button"><span>Sonraki</span> →</button>
       </nav>
     </div>
-    <div class="desk" aria-hidden="true"></div>
   </main>
 </body>
 </html>
