@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#301b31">
+  <meta name="description" content="Hazırlık rehberlik dersi için kişisel değerler konulu 40 dakikalık etkileşimli dijital kitap.">
+  <title>Değer Pusulam · Hazırlık Rehberlik</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <span class="course">Hazırlık Rehberlik <span>·</span> 14. Hafta</span>
+    <button id="home" class="pill" type="button" hidden>← Kapağa dön</button>
+    <span id="progress" class="progress" hidden>Bölüm 1 / 4</span>
+  </header>
+
+  <main class="scene">
+    <section id="cover" class="cover" aria-labelledby="cover-title">
+      <div class="cover-card">
+        <p class="cover-meta">Kendini Tanıma <span>·</span> 40 dakikalık ders</p>
+        <div class="compass" aria-hidden="true"><span>✦</span></div>
+        <h1 id="cover-title">Değer <em>Pusulam</em></h1>
+        <p class="cover-lede">Zor bir seçimle karşılaştığında sana ne yol gösterir?</p>
+        <ul class="cover-route" aria-label="Ders akışı">
+          <li>Keşfetme <span>8 dk</span></li>
+          <li>İlişkilendirme <span>9 dk</span></li>
+          <li>Alıştırma <span>17 dk</span></li>
+          <li>Yansıma <span>6 dk</span></li>
+        </ul>
+        <button id="start-tour" class="primary" type="button">Kitabı aç <span aria-hidden="true">→</span></button>
+        <noscript><p>Kitabı açmak için tarayıcınızda JavaScript’i etkinleştirin.</p></noscript>
+      </div>
+    </section>
+
+    <div id="lesson" class="lesson" hidden>
+      <div class="book">
+        <div class="spread">
+          <aside class="page-left">
+            <div class="contents-head"><span>İçindekiler</span><span>40 dk</span></div>
+            <div class="tabs" role="tablist" aria-label="Ders bölümleri" aria-orientation="vertical">
+              <button id="tab-kesfetme" class="tab apricot" type="button" role="tab" aria-controls="kesfetme" aria-selected="true" data-minutes="8">
+                <span class="tab-number" aria-hidden="true">01</span><span>Keşfetme</span><small>8 dk</small>
+              </button>
+              <button id="tab-iliskilendirme" class="tab berry" type="button" role="tab" aria-controls="iliskilendirme" aria-selected="false" tabindex="-1" data-minutes="9">
+                <span class="tab-number" aria-hidden="true">02</span><span>İlişkilendirme</span><small>9 dk</small>
+              </button>
+              <button id="tab-alistirma" class="tab olive" type="button" role="tab" aria-controls="alistirma" aria-selected="false" tabindex="-1" data-minutes="17">
+                <span class="tab-number" aria-hidden="true">03</span><span>Alıştırma</span><small>17 dk</small>
+              </button>
+              <button id="tab-yansima" class="tab terracotta" type="button" role="tab" aria-controls="yansima" aria-selected="false" tabindex="-1" data-minutes="6">
+                <span class="tab-number" aria-hidden="true">04</span><span>Yansıma</span><small>6 dk</small>
+              </button>
+            </div>
+
+            <div id="timer" class="timer">
+              <p class="timer-label"><span>Kalan süre</span><span id="timer-section">Keşfetme</span></p>
+              <div class="timer-controls">
+                <span id="timer-display" class="timer-display" role="timer" aria-label="Kalan süre">08:00</span>
+                <button id="timer-toggle" class="primary" type="button">Başlat</button>
+                <button id="timer-reset" class="reset" type="button" aria-label="Süreyi sıfırla" title="Süreyi sıfırla">↺</button>
+              </div>
+              <div class="timer-track" aria-hidden="true"><span id="timer-bar"></span></div>
+              <p id="timer-status" role="status" hidden>Süre doldu.</p>
+            </div>
+            <details class="objectives">
+              <summary>Dersin hedefleri</summary>
+              <ul>
+                <li>Kişisel değerlerin davranışlarımızı nasıl etkilediğini açıklamak.</li>
+                <li>Kendi kişisel değerlerini netleştirmek.</li>
+                <li>Olumlu değerleri kullanarak gelişmek için atabileceğin adımları keşfetmek.</li>
+              </ul>
+            </details>
+            <span class="page-number left-number" aria-hidden="true">— 1 —</span>
+          </aside>
+
+          <div class="page-right">
+            <section id="kesfetme" class="page apricot" role="tabpanel" aria-labelledby="tab-kesfetme">
+              <header class="page-header">
+                <p class="page-meta"><span>01 / Keşfetme</span><span class="rule"></span><span>Tüm sınıf · 8 dk</span></p>
+                <h2 tabindex="-1">Değerler bize nasıl yol gösterir?</h2>
+              </header>
+              <div class="page-content" tabindex="0" role="region" aria-label="Keşfetme etkinliği">
+                <a class="download" href="ekler/ek-2-1-1-olumlu-degerler.pdf" download><span aria-hidden="true">↓</span> Ek 2.1.1 · Olumlu Değerler <small>PDF</small></a>
+                <div class="brief">
+                  <p><strong>Bir arkadaşın hata yaptığında kimse onu fark etmiyor.</strong> Onunla konuşup konuşmamaya karar verirken sana ne yol gösterir?</p>
+                  <p>Kişisel değerler, neyi önemli ve doğru bulduğumuzla ilgili ilkelerdir. Düşüncelerimize, sözlerimize ve davranışlarımıza yön verirler.</p>
+                </div>
+                <h3>Senin için önemli iki değeri seç</h3>
+                <div id="values" class="values" role="group" aria-label="Olumlu değerler">
+                  <button type="button" aria-pressed="false">Kendine ve başkalarına saygı</button>
+                  <button type="button" aria-pressed="false">Dürüstlük</button>
+                  <button type="button" aria-pressed="false">Nezaket</button>
+                  <button type="button" aria-pressed="false">Cesaret</button>
+                  <button type="button" aria-pressed="false">Hizmet</button>
+                  <button type="button" aria-pressed="false">Öz disiplin</button>
+                  <button type="button" aria-pressed="false">Sağlıklı yaşam</button>
+                  <button type="button" aria-pressed="false">Sorumluluk</button>
+                  <button type="button" aria-pressed="false">Aileye bağlılık</button>
+                </div>
+                <p id="selection-status" class="hint" role="status">0 / 2 değer seçildi.</p>
+                <div class="steps">
+                  <div class="step"><b>2 dk · Düşün</b><p>Kişisel değer nedir? Yukarıdaki durumdan yola çıkarak bir örnek ver.</p></div>
+                  <div class="step"><b>3 dk · Seç</b><p>İki değer seç. Bu değerlere hangi davranışlar uygun düşer? Hangileri ters düşer?</p></div>
+                  <div class="step"><b>3 dk · Paylaş</b><p>Seçtiğin değerlerden birini kullandığın bir anı veya hayalî bir örneği anlat.</p></div>
+                </div>
+              </div>
+            </section>
+
+            <section id="iliskilendirme" class="page berry" role="tabpanel" aria-labelledby="tab-iliskilendirme" hidden>
+              <header class="page-header">
+                <p class="page-meta"><span>02 / İlişkilendirme</span><span class="rule"></span><span>Tüm sınıf · 9 dk</span></p>
+                <h2 tabindex="-1">Bir karar, birden fazla değer</h2>
+              </header>
+              <div class="page-content" tabindex="0" role="region" aria-label="İlişkilendirme etkinliği">
+                <a class="download" href="ekler/ek-2-1-2-karar-vermek.pdf" download><span aria-hidden="true">↓</span> Ek 2.1.2 · Karar Verirken Olumlu Değerleri Kullanmak <small>PDF</small></a>
+                <div class="brief">
+                  <span class="eyebrow">Örnek · Dürüstlük</span>
+                  <p>Kasiyer yanlışlıkla fazla para üstü verdi. Ne yaparsın? Bu kararın kime, nasıl bir etkisi olur?</p>
+                  <details>
+                    <summary>Örnek bir gerekçe göster</summary>
+                    <p>Fazla parayı iade ederim. Dürüst davranmış olurum ve kasiyerin hesabını düzeltmesine yardımcı olurum.</p>
+                  </details>
+                </div>
+                <div class="brief">
+                  <span class="eyebrow">Sınıfça tartışın</span>
+                  <p>Bir arkadaşın ödevini yetiştirememiş ve seninkini aynen teslim etmek istiyor. Ona nasıl yardım edebilirsin? Dürüstlük ve sorumluluğu birlikte gözeten bir seçenek öner.</p>
+                </div>
+                <div class="steps">
+                  <div class="step"><b>3 dk · Örneği çöz</b><p>Kasada vereceğin kararı bir değerle gerekçelendir.</p></div>
+                  <div class="step"><b>4 dk · Seçenek üret</b><p>Ödev örneğinde iki farklı seçenek düşün. Akran baskısı kararını nasıl etkileyebilir?</p></div>
+                  <div class="step"><b>2 dk · Bağ kur</b><p>Ekten bir değer seç. Onu gösteren bir davranış öner ve bu davranışın neyi geliştirebileceğini söyle.</p></div>
+                </div>
+              </div>
+            </section>
+
+            <section id="alistirma" class="page olive" role="tabpanel" aria-labelledby="tab-alistirma" hidden>
+              <header class="page-header">
+                <p class="page-meta"><span>03 / Alıştırma</span><span class="rule"></span><span>Dört grup · 17 dk</span></p>
+                <h2 tabindex="-1">Zor kararlar, kısa skeçler</h2>
+              </header>
+              <div class="page-content" tabindex="0" role="region" aria-label="Alıştırma etkinliği">
+                <a class="download" href="ekler/alistirma-senaryo-kartlari.pdf" download><span aria-hidden="true">↓</span> Alıştırma · Senaryo Kartları <small>PDF</small></a>
+                <div class="steps">
+                  <div class="step"><b>7 dk · Hazırlanın</b><p>Her gruba farklı bir durum verilir. Kararı ve gerekçesini belirleyin. Herkes bir replik ya da rol alsın.</p></div>
+                  <div class="step"><b>6 dk · Canlandırın</b><p>Dört grup sırayla oynar. Her skeç en çok bir dakika sürsün. Sonunda değerinizi söyleyin.</p></div>
+                  <div class="step"><b>4 dk · Değerlendirin</b><p>Hangi karar zordu? Hangi değer davranışa yansıdı? Siz farklı ne yapardınız?</p></div>
+                </div>
+                <div class="scenario-buttons" role="group" aria-label="Grup senaryoları">
+                  <button type="button" data-case="case-1" aria-controls="case-1" aria-pressed="true">1 · Takım</button>
+                  <button type="button" data-case="case-2" aria-controls="case-2" aria-pressed="false">2 · Eve dönüş</button>
+                  <button type="button" data-case="case-3" aria-controls="case-3" aria-pressed="false">3 · Dışlanma</button>
+                  <button type="button" data-case="case-4" aria-controls="case-4" aria-pressed="false">4 · Kantin</button>
+                </div>
+                <div id="case-1" class="brief scenario" data-scenario>
+                  <h3>Şampiyonluk maçı</h3>
+                  <p>Basketbol takımınız finale çıktı. Takımın en iyi oyuncusu, İngilizce projesinden geçer not alamazsa maçta oynayamayabilir. Projeyi onun yerine yapmanı istiyor. Ne yaparsın?</p>
+                </div>
+                <div id="case-2" class="brief scenario" data-scenario hidden>
+                  <h3>Eve nasıl dönersiniz?</h3>
+                  <p>Bir okul partisinin sonunda, beğendiğin bir öğrenci seni ve arkadaşını arabayla eve bırakmayı teklif ediyor. O akşam alkol almış olabileceğini düşünüyorsun. Nasıl bir karar verirsin ve bunu nasıl söylersin?</p>
+                </div>
+                <div id="case-3" class="brief scenario" data-scenario hidden>
+                  <h3>Habersiz bırakılan arkadaş</h3>
+                  <p>Arkadaş grubunda sessiz ve farklı giyinen biri var. Diğerleri onu dışlamaya ve buluşmaları ondan gizlemeye başladı. Onun grupta olmasından memnunsun. Ne yaparsın ve arkadaşlarına ne söylersin?</p>
+                </div>
+                <div id="case-4" class="brief scenario" data-scenario hidden>
+                  <h3>Kalabalık kantin</h3>
+                  <p>Bir arkadaşının kantinden bir şeyleri ödemeden cebine koyduğunu gördün. Kimseye söylememeni istiyor. Arkadaşlığınızın zarar görmesinden endişelisin. Ne yaparsın?</p>
+                </div>
+                <p class="hint">Gerekçenizi şu cümleyle kurun. “Biz … yapmaya karar verdik, çünkü … bizim için önemli.”</p>
+              </div>
+            </section>
+
+            <section id="yansima" class="page terracotta" role="tabpanel" aria-labelledby="tab-yansima" hidden>
+              <header class="page-header">
+                <p class="page-meta"><span>04 / Yansıma</span><span class="rule"></span><span>Bireysel + sınıf · 6 dk</span></p>
+                <h2 tabindex="-1">Bir sonraki adımım</h2>
+              </header>
+              <div class="page-content" tabindex="0" role="region" aria-label="Yansıma etkinliği">
+                <a class="download" href="ekler/ek-2-1-3-yansima-karti.pdf" download><span aria-hidden="true">↓</span> Ek 2.1.3 · Yansıma Kartı <small>PDF</small></a>
+                <p class="reflection-intro"><strong>4 dk bireysel yazın.</strong> Sonra <strong>2 dk</strong> gönüllüler olarak bir sonraki adımınızı sınıfla paylaşın.</p>
+                <div class="reflection-grid">
+                  <label class="brief"><strong>Ne?</strong><span>Karar verirken sık kullandığın iki olumlu değer hangileri?</span><textarea rows="2" placeholder="İki değerim…"></textarea></label>
+                  <label class="brief"><strong>Ne oldu?</strong><span>Bu değerlerden birini kullanarak karar verdiğinde ne yaptın ve nasıl hissettin?</span><textarea rows="2" placeholder="O durumda…"></textarea></label>
+                  <label class="brief"><strong>Şimdi ne olacak?</strong><span>Bu hafta hangi durumda, hangi değerini, hangi somut davranışla göstereceksin? Bu davranış sende neyi geliştirebilir?</span><textarea rows="3" placeholder="Bu hafta … olduğunda … yapacağım. Bu adım … geliştirmeme yardım edebilir."></textarea></label>
+                </div>
+                <p class="hint">Yanıtlarını buraya veya kâğıda yazabilirsin. Ekrandaki yanıtlar tarayıcı yenilendiğinde silinir.</p>
+              </div>
+            </section>
+
+            <span class="page-number right-number" id="page-number" aria-hidden="true">— 2 —</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="page-controls" aria-label="Sayfa çevirme">
+        <button id="prev" type="button" disabled>← <span>Önceki</span></button>
+        <div id="dots" class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <button id="next" type="button"><span>Sonraki</span> →</button>
+      </nav>
+    </div>
+    <div class="desk" aria-hidden="true"></div>
+  </main>
+</body>
+</html>
