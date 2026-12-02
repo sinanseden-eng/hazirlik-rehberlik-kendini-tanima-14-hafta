@@ -159,20 +159,150 @@ timerReset.addEventListener("click", () => {
   renderTimer();
 });
 
-const values = document.querySelectorAll("#values button");
-const selectionStatus = document.querySelector("#selection-status");
-values.forEach((button) => {
-  button.addEventListener("click", () => {
-    const selectedCount = Array.from(values).filter((value) => value.getAttribute("aria-pressed") === "true").length;
-    const selected = button.getAttribute("aria-pressed") === "true";
-    if (!selected && selectedCount === 2) {
-      selectionStatus.textContent = "2 / 2 değer seçildi. Değiştirmek için önce bir seçimi kaldır.";
-      return;
-    }
-    button.setAttribute("aria-pressed", String(!selected));
-    selectionStatus.textContent = (selectedCount + (selected ? -1 : 1)) + " / 2 değer seçildi.";
+const ranking = document.querySelector("#ranking-list");
+const rankingStatus = document.querySelector("#ranking-status");
+const rankingNotes = Array.from(document.querySelectorAll(".ranking-note"), (note) => ({
+  title: note.querySelector(".ranking-note-value"),
+  input: note.querySelector("textarea")
+}));
+const notesByValue = new WeakMap();
+let drag = null;
+
+function rankValue(item) {
+  return item.querySelector(".rank-value").textContent;
+}
+
+function updateRanking() {
+  Array.from(ranking.children).forEach((item, index) => {
+    item.querySelector(".rank-number").textContent = index + 1;
+    item.querySelector('[data-move="-1"]').disabled = index === 0;
+    item.querySelector('[data-move="1"]').disabled = index === ranking.children.length - 1;
+  });
+
+  rankingNotes.forEach(({ title, input }, index) => {
+    const item = ranking.children[index];
+    title.textContent = rankValue(item);
+    const note = notesByValue.get(item) ?? "";
+    if (input.value !== note) input.value = note;
+  });
+}
+
+rankingNotes.forEach(({ input }, index) => {
+  input.addEventListener("input", () => {
+    notesByValue.set(ranking.children[index], input.value);
   });
 });
+
+function placeRank(item, before) {
+  if (before === item || before === item.nextElementSibling) return;
+  ranking.insertBefore(item, before);
+  updateRanking();
+}
+
+function announceRank(item) {
+  rankingStatus.textContent = rankValue(item) + ", " + item.querySelector(".rank-number").textContent + ". sırada.";
+}
+
+function moveRank(button, direction) {
+  const row = button.closest(".rank-item");
+  const neighbor = direction < 0 ? row.previousElementSibling : row.nextElementSibling;
+  if (!neighbor) return;
+
+  placeRank(row, direction < 0 ? neighbor : neighbor.nextElementSibling);
+  const focusTarget = button.disabled ? row.querySelector(".rank-grip") : button;
+  focusTarget.focus({ preventScroll: true });
+  row.scrollIntoView({ block: "nearest", inline: "nearest" });
+  announceRank(row);
+}
+
+ranking.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-move]");
+  if (button) moveRank(button, Number(button.dataset.move));
+});
+ranking.addEventListener("keydown", (event) => {
+  const grip = event.target.closest(".rank-grip");
+  if (!grip || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) return;
+  event.preventDefault();
+  moveRank(grip, event.key === "ArrowUp" ? -1 : 1);
+});
+
+function placeDraggedRank() {
+  const before = Array.from(ranking.children).find((row) => {
+    if (row === drag.row) return false;
+    const { top, height } = row.getBoundingClientRect();
+    return drag.y < top + height / 2;
+  });
+  placeRank(drag.row, before ?? null);
+}
+
+function scrollWhileDragging() {
+  const { scroller, row, y } = drag;
+  const bounds = scroller === document.scrollingElement
+    ? { top: 0, bottom: window.innerHeight }
+    : scroller.getBoundingClientRect();
+  const top = Math.max(bounds.top, 0);
+  const bottom = Math.min(bounds.bottom, window.innerHeight);
+  const edge = 60;
+  const scrollTop = scroller.scrollTop;
+
+  if (y < top + edge && row.previousElementSibling) {
+    scroller.scrollTop -= Math.min(18, (top + edge - y) / 3);
+  } else if (y > bottom - edge && row.nextElementSibling) {
+    scroller.scrollTop += Math.min(18, (y - bottom + edge) / 3);
+  }
+  if (scroller.scrollTop !== scrollTop) placeDraggedRank();
+  drag.frame = requestAnimationFrame(scrollWhileDragging);
+}
+
+ranking.addEventListener("pointerdown", (event) => {
+  const grip = event.target.closest(".rank-grip");
+  if (!grip || drag || !event.isPrimary || event.button !== 0) return;
+
+  const panel = ranking.closest(".page-content");
+  const panelScrolls = getComputedStyle(panel).overflowY === "auto" && panel.scrollHeight > panel.clientHeight;
+  const row = grip.closest(".rank-item");
+  const restoreFocus = event.pointerType === "mouse" || document.activeElement === grip;
+  event.preventDefault();
+  if (restoreFocus) grip.focus({ preventScroll: true });
+  ranking.setPointerCapture(event.pointerId);
+  drag = {
+    id: event.pointerId,
+    row,
+    grip,
+    restoreFocus,
+    originalNext: row.nextElementSibling,
+    scroller: panelScrolls ? panel : document.scrollingElement,
+    startY: event.clientY,
+    y: event.clientY,
+    frame: null
+  };
+});
+
+ranking.addEventListener("pointermove", (event) => {
+  if (!drag || event.pointerId !== drag.id) return;
+  drag.y = event.clientY;
+  if (drag.frame === null) {
+    if (Math.abs(drag.y - drag.startY) < 5) return;
+    drag.row.classList.add("is-dragging");
+    drag.frame = requestAnimationFrame(scrollWhileDragging);
+  }
+  placeDraggedRank();
+});
+
+function finishRankDrag(event) {
+  if (!drag || event.pointerId !== drag.id) return;
+  const { row, grip, restoreFocus, originalNext, frame } = drag;
+  if (frame !== null) cancelAnimationFrame(frame);
+  drag = null;
+  row.classList.remove("is-dragging");
+  if (event.type !== "pointerup") placeRank(row, originalNext);
+  if (restoreFocus) grip.focus({ preventScroll: true });
+  if (row.nextElementSibling !== originalNext) announceRank(row);
+}
+
+ranking.addEventListener("pointerup", finishRankDrag);
+ranking.addEventListener("pointercancel", finishRankDrag);
+ranking.addEventListener("lostpointercapture", finishRankDrag);
 
 const scenarioButtons = document.querySelectorAll("[data-case]");
 const scenarios = document.querySelectorAll("[data-scenario]");

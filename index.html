@@ -78,7 +78,7 @@
           <div class="page-right">
             <section id="kesfetme" class="page apricot" role="tabpanel" aria-labelledby="tab-kesfetme">
               <header class="page-header">
-                <p class="page-meta"><span>01 / Keşfetme</span><span class="rule"></span><span>Tüm sınıf · 8 dk</span></p>
+                <p class="page-meta"><span>01 / Keşfetme</span><span class="rule"></span><span>Sınıf + bireysel · 8 dk</span></p>
                 <h2 tabindex="-1">Değerler bize nasıl yol gösterir?</h2>
               </header>
               <div class="page-content" tabindex="0" role="region" aria-label="Keşfetme etkinliği">
@@ -90,26 +90,93 @@
                   <a class="attachment-download" href="ekler/ek-2-1-1-olumlu-degerler.pdf" download aria-label="Ek 2.1.1 PDF dosyasını indir">↓ İndir</a>
                 </div>
                 <div class="brief">
-                  <p><strong>Bir arkadaşın hata yaptığında kimse onu fark etmiyor.</strong> Onunla konuşup konuşmamaya karar verirken sana ne yol gösterir?</p>
+                  <span class="eyebrow">2 dk · Düşün</span>
+                  <p>Bir arkadaşının yaptığı hatayı başka kimse fark etmiyor. Ne yapacağına karar verirken sana hangi değer yol gösterir?</p>
                   <p>Kişisel değerler, neyi önemli ve doğru bulduğumuzla ilgili ilkelerdir. Düşüncelerimize, sözlerimize ve davranışlarımıza yön verirler.</p>
                 </div>
-                <h3>Senin için önemli iki değeri seç</h3>
-                <div id="values" class="values" role="group" aria-label="Olumlu değerler">
-                  <button type="button" aria-pressed="false">Kendine ve başkalarına saygı</button>
-                  <button type="button" aria-pressed="false">Dürüstlük</button>
-                  <button type="button" aria-pressed="false">Nezaket</button>
-                  <button type="button" aria-pressed="false">Cesaret</button>
-                  <button type="button" aria-pressed="false">Hizmet</button>
-                  <button type="button" aria-pressed="false">Öz disiplin</button>
-                  <button type="button" aria-pressed="false">Sağlıklı yaşam</button>
-                  <button type="button" aria-pressed="false">Sorumluluk</button>
-                  <button type="button" aria-pressed="false">Aileye bağlılık</button>
-                </div>
-                <p id="selection-status" class="hint" role="status">0 / 2 değer seçildi.</p>
-                <div class="steps">
-                  <div class="step"><b>2 dk · Düşün</b><p>Kişisel değer nedir? Yukarıdaki durumdan yola çıkarak bir örnek ver.</p></div>
-                  <div class="step"><b>3 dk · Seç</b><p>İki değer seç. Bu değerlere hangi davranışlar uygun düşer? Hangileri ters düşer?</p></div>
-                  <div class="step"><b>3 dk · Paylaş</b><p>Seçtiğin değerlerden birini kullandığın bir anı veya hayalî bir örneği anlat.</p></div>
+                <div class="ranking-layout">
+                  <div>
+                    <h3 id="ranking-title">3 dk · Değerlerini sırala</h3>
+                    <p class="hint" id="ranking-help">Dokuz değeri noktalı tutamaçtan sürükle veya ↑ ↓ düğmelerini kullan. Senin için en önemli değer 1. sıraya gelsin.</p>
+                    <ol id="ranking-list" class="ranking-list" role="list" aria-labelledby="ranking-title">
+                      <li class="rank-item">
+                        <button class="rank-grip" type="button" aria-label="Kendine ve başkalarına saygı değerini taşı" aria-describedby="ranking-help"><span aria-hidden="true"></span></button>
+                        <span class="rank-number" aria-hidden="true">1</span>
+                        <span class="rank-value">Kendine ve başkalarına saygı</span>
+                        <button class="rank-arrow" type="button" data-move="-1" aria-label="Kendine ve başkalarına saygı değerini yukarı taşı" disabled>↑</button>
+                        <button class="rank-arrow" type="button" data-move="1" aria-label="Kendine ve başkalarına saygı değerini aşağı taşı">↓</button>
+                      </li>
+                      <li class="rank-item">
+                        <button class="rank-grip" type="button" aria-label="Dürüstlük değerini taşı" aria-describedby="ranking-help"><span aria-hidden="true"></span></button>
+                        <span class="rank-number" aria-hidden="true">2</span>
+                        <span class="rank-value">Dürüstlük</span>
+                        <button class="rank-arrow" type="button" data-move="-1" aria-label="Dürüstlük değerini yukarı taşı">↑</button>
+                        <button class="rank-arrow" type="button" data-move="1" aria-label="Dürüstlük değerini aşağı taşı">↓</button>
+                      </li>
+                      <li class="rank-item">
+                        <button class="rank-grip" type="button" aria-label="Nezaket değerini taşı" aria-describedby="ranking-help"><span aria-hidden="true"></span></button>
+                        <span class="rank-number" aria-hidden="true">3</span>
+                        <span class="rank-value">Nezaket</span>
+                        <button class="rank-arrow" type="button" data-move="-1" aria-label="Nezaket değerini yukarı taşı">↑</button>
+                        <button class="rank-arrow" type="button" data-move="1" aria-label="Nezaket değerini aşağı taşı">↓</button>
+                      </li>
+                      <li class="rank-item">
+                        <button class="rank-grip" type="button" aria-label="Cesaret değerini taşı" aria-describedby="ranking-help"><span aria-hidden="true"></span></button>
+                        <span class="rank-number" aria-hidden="true">4</span>
+                        <span class="rank-value">Cesaret</span>
+                        <button class="rank-arrow" type="button" data-move="-1" aria-label="Cesaret değerini yukarı taşı">↑</button>
+                        <button class="rank-arrow" type="button" data-move="1" aria-label="Cesaret değerini aşağı taşı">↓</button>
+                      </li>
+                      <li class="rank-item">
+                        <button class="rank-grip" type="button" aria-label="Hizmet değerini taşı" aria-describedby="ranking-help"><span aria-hidden="true"></span></button>
+                        <span class="rank-number" aria-hidden="true">5</span>
+                        <span class="rank-value">Hizmet</span>
+                        <button class="rank-arrow" type="button" data-move="-1" aria-label="Hizmet değerini yukarı taşı">↑</button>
+                        <button class="rank-arrow" type="button" data-move="1" aria-label="Hizmet değerini aşağı taşı">↓</button>
+                      </li>
+                      <li class="rank-item">
+                        <button class="rank-grip" type="button" aria-label="Öz disiplin değerini taşı" aria-describedby="ranking-help"><span aria-hidden="true"></span></button>
+                        <span class="rank-number" aria-hidden="true">6</span>
+                        <span class="rank-value">Öz disiplin</span>
+                        <button class="rank-arrow" type="button" data-move="-1" aria-label="Öz disiplin değerini yukarı taşı">↑</button>
+                        <button class="rank-arrow" type="button" data-move="1" aria-label="Öz disiplin değerini aşağı taşı">↓</button>
+                      </li>
+                      <li class="rank-item">
+                        <button class="rank-grip" type="button" aria-label="Sağlıklı yaşam değerini taşı" aria-describedby="ranking-help"><span aria-hidden="true"></span></button>
+                        <span class="rank-number" aria-hidden="true">7</span>
+                        <span class="rank-value">Sağlıklı yaşam</span>
+                        <button class="rank-arrow" type="button" data-move="-1" aria-label="Sağlıklı yaşam değerini yukarı taşı">↑</button>
+                        <button class="rank-arrow" type="button" data-move="1" aria-label="Sağlıklı yaşam değerini aşağı taşı">↓</button>
+                      </li>
+                      <li class="rank-item">
+                        <button class="rank-grip" type="button" aria-label="Sorumluluk değerini taşı" aria-describedby="ranking-help"><span aria-hidden="true"></span></button>
+                        <span class="rank-number" aria-hidden="true">8</span>
+                        <span class="rank-value">Sorumluluk</span>
+                        <button class="rank-arrow" type="button" data-move="-1" aria-label="Sorumluluk değerini yukarı taşı">↑</button>
+                        <button class="rank-arrow" type="button" data-move="1" aria-label="Sorumluluk değerini aşağı taşı">↓</button>
+                      </li>
+                      <li class="rank-item">
+                        <button class="rank-grip" type="button" aria-label="Aileye bağlılık değerini taşı" aria-describedby="ranking-help"><span aria-hidden="true"></span></button>
+                        <span class="rank-number" aria-hidden="true">9</span>
+                        <span class="rank-value">Aileye bağlılık</span>
+                        <button class="rank-arrow" type="button" data-move="-1" aria-label="Aileye bağlılık değerini yukarı taşı">↑</button>
+                        <button class="rank-arrow" type="button" data-move="1" aria-label="Aileye bağlılık değerini aşağı taşı" disabled>↓</button>
+                      </li>
+                    </ol>
+                    <p id="ranking-status" class="visually-hidden" role="status"></p>
+                  </div>
+                  <div class="ranking-notes">
+                    <h3>3 dk · İlk iki değerini açıkla</h3>
+                    <p class="hint">İlk iki değerin senin için neden önemli? Her biri için bu değeri gösteren bir davranışa örnek ver.</p>
+                    <label class="brief ranking-note">
+                      <span>1. sıra <strong class="ranking-note-value">Kendine ve başkalarına saygı</strong></span>
+                      <textarea rows="3" placeholder="Benim için önemli çünkü… Bu değeri … yaparak gösteririm."></textarea>
+                    </label>
+                    <label class="brief ranking-note">
+                      <span>2. sıra <strong class="ranking-note-value">Dürüstlük</strong></span>
+                      <textarea rows="3" placeholder="Benim için önemli çünkü… Bu değeri … yaparak gösteririm."></textarea>
+                    </label>
+                  </div>
                 </div>
               </div>
             </section>
@@ -161,9 +228,9 @@
                   <a class="attachment-download" href="ekler/alistirma-senaryo-kartlari.pdf" download aria-label="Senaryo kartları PDF dosyasını indir">↓ İndir</a>
                 </div>
                 <div class="steps">
-                  <div class="step"><b>7 dk · Hazırlanın</b><p>Her gruba farklı bir durum verilir. Kararı ve gerekçesini belirleyin. Herkes bir replik ya da rol alsın.</p></div>
-                  <div class="step"><b>6 dk · Canlandırın</b><p>Dört grup sırayla oynar. Her skeç en çok bir dakika sürsün. Sonunda değerinizi söyleyin.</p></div>
-                  <div class="step"><b>4 dk · Değerlendirin</b><p>Hangi karar zordu? Hangi değer davranışa yansıdı? Siz farklı ne yapardınız?</p></div>
+                  <div class="step"><b>7 dk · Hazırlanın</b><p>Grubunuzun senaryosunu açıp birlikte okuyun. Ne yapacağınıza ve buna hangi değerlerin yön verdiğine karar verin. Her grup üyesi bir rol alsın.</p></div>
+                  <div class="step"><b>6 dk · Canlandırın</b><p>Sıranız geldiğinde skeçinizi en fazla bir dakikada canlandırın. Sonunda kararınıza yön veren değerleri açıklayın.</p></div>
+                  <div class="step"><b>4 dk · Değerlendirin</b><p>Arkadaşlarınızın skeçlerini izleyin. Hangi karar zordu? Hangi değer davranışa yansıdı? Siz olsaydınız ne yapardınız?</p></div>
                 </div>
                 <div class="scenario-buttons" role="group" aria-label="Grup senaryoları">
                   <button type="button" data-case="case-1" aria-controls="case-1" aria-pressed="true">1 · Takım</button>
