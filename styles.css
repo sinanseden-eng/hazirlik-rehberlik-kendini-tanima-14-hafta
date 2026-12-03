@@ -1,3 +1,18 @@
+@font-face {
+  font-family: Rubik;
+  src: url("fonts/rubik.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Rubik;
+  src: url("fonts/rubik-800-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --paper: #fff6db;
@@ -7,8 +22,7 @@
   --ink: #232d3b;
   --muted: #575042;
   --line: #d7bd87;
-  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --display: "Trebuchet MS", var(--sans);
+  --sans: Rubik, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -98,13 +112,13 @@ button:disabled { cursor: default; }
 }
 .cover h1 {
   margin: 0;
-  font-family: var(--display);
-  font-weight: 950;
+  font-family: var(--sans);
+  font-weight: 800;
   font-size: clamp(2.65rem, 6.1vw, 6rem);
-  line-height: .97;
-  letter-spacing: -.075em;
+  line-height: 1.05;
+  letter-spacing: -.055em;
 }
-.cover h1 em { color: #a13c2a; font-weight: 950; }
+.cover h1 em { color: #a13c2a; }
 .cover-lede { margin: 15px 0 20px; font-size: clamp(.95rem, 2vw, 1.2rem); line-height: 1.45; }
 .cover-route {
   display: flex;
@@ -300,7 +314,7 @@ summary { cursor: pointer; font-weight: 750; }
 .page-header h2 {
   margin: 0 0 13px;
   color: var(--ink);
-  font: 900 clamp(1.82rem, 3.3vw, 3rem) / 1.06 var(--display);
+  font: 800 clamp(1.82rem, 3.3vw, 3rem) / 1.1 var(--sans);
   letter-spacing: -.042em;
 }
 .page-header h2:focus { outline: none; }
@@ -311,10 +325,10 @@ summary { cursor: pointer; font-weight: 750; }
   margin-inline: -4px;
   scrollbar-width: thin;
   scrollbar-color: #bb9f96 transparent;
-  font-size: .94rem;
-  line-height: 1.52;
+  font-size: 1.125rem;
+  line-height: 1.55;
 }
-.page-content h3 { margin: 12px 0 7px; font-size: 1rem; color: var(--accent-dark); }
+.page-content h3 { margin: 12px 0 7px; font-size: 1.125rem; color: var(--accent-dark); }
 .activity-footer {
   display: flex;
   flex: 0 0 auto;
@@ -382,7 +396,7 @@ summary { cursor: pointer; font-weight: 750; }
 .brief details p { margin-top: 4px; color: var(--ink); }
 .eyebrow, .step b { display: block; margin-bottom: 4px; color: var(--accent-dark); font-size: .78rem; font-weight: 800; }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-.step { padding: 9px 10px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent-soft); font-size: .82rem; }
+.step { padding: 9px 10px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent-soft); font-size: .95rem; }
 .ranking-layout { display: grid; gap: 14px; }
 .ranking-layout h3 { margin-top: 0; }
 .ranking-list {
@@ -450,7 +464,7 @@ summary { cursor: pointer; font-weight: 750; }
   text-align: center;
 }
 .rank-item:nth-child(-n+2) .rank-number { background: var(--rank-ink); color: #fff; }
-.rank-value { padding-block: 5px; font-size: .85rem; font-weight: 700; overflow-wrap: anywhere; }
+.rank-value { padding-block: 5px; font-size: .94rem; font-weight: 700; overflow-wrap: anywhere; }
 .ranking-note { display: grid; gap: 7px; }
 .ranking-note span { display: grid; color: var(--muted); font-size: .78rem; }
 .ranking-note strong { color: var(--accent-dark); font-size: .94rem; }
@@ -508,12 +522,12 @@ summary { cursor: pointer; font-weight: 750; }
 }
 .comic-strip figcaption {
   padding: 7px 8px;
-  font-size: clamp(.75rem, 1.3vw, .93rem);
-  font-weight: 760;
-  line-height: 1.35;
+  font-size: clamp(.94rem, 1.45vw, 1.06rem);
+  font-weight: 650;
+  line-height: 1.45;
   color: var(--ink);
 }
-.scenario-text { font-size: .82rem; margin: 10px 0 13px; }
+.scenario-text { font-size: 1rem; margin: 10px 0 13px; }
 .scenario-text p { max-width: 80ch; margin: 4px 0 0; }
 .comic-question {
   margin: 12px 0;
@@ -523,7 +537,7 @@ summary { cursor: pointer; font-weight: 750; }
 }
 .comic-question h3 { margin: 0; color: var(--ink); font-size: 1.22rem; font-weight: 900; }
 .comic-question p { margin: 3px 0 0; }
-.hint { margin: 5px 0 10px; color: var(--muted); font-size: .8rem; }
+.hint { margin: 5px 0 10px; color: var(--muted); font-size: .88rem; }
 .reflection-intro { margin: 0 0 10px; }
 .reflection-grid label { display: flex; flex-direction: column; gap: 4px; }
 .reflection-grid label strong { color: var(--accent-dark); }
@@ -536,7 +550,7 @@ textarea {
   border-radius: 7px;
   background: #fffbf5;
   resize: vertical;
-  font-size: .88rem;
+  font-size: 1rem;
 }
 textarea::placeholder { color: #776873; }
 
