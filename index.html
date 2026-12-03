@@ -1,19 +1,27 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-view="workshop">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffd468">
-  <meta name="description" content="Hazırlık rehberlik dersi için kişisel değerler konulu 40 dakikalık, çizgi roman temalı etkileşimli ders.">
+  <meta name="theme-color" content="#104846">
+  <meta name="description" content="Hazırlık rehberlik dersi için kişisel değerler konulu 40 dakikalık etkileşimli rehberlik dersi.">
   <title>Değer Pusulam · Hazırlık Rehberlik</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="workshop.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
     <span class="brand"><span aria-hidden="true">✦</span> Değer Pusulam</span>
-    <span class="course">Hazırlık Rehberlik <span>·</span> 14. Hafta</span>
+    <span class="course">Hazırlık Rehberlik <span>·</span> 12. Hafta</span>
     <button id="home" class="pill" type="button" hidden>← Kapağa dön</button>
+    <label class="view-switcher">
+      <span>Görünüm</span>
+      <select id="site-view">
+        <option value="workshop">Renkli Atölye Panosu</option>
+        <option value="comic">Çizgi Roman</option>
+      </select>
+    </label>
     <span id="progress" class="progress" hidden>Bölüm 1 / 4</span>
   </header>
 
@@ -21,7 +29,7 @@
     <section id="cover" class="cover" aria-labelledby="cover-title">
       <div class="cover-card">
         <div class="cover-copy">
-          <p class="cover-meta">Kendini Tanıma · 40 dakika</p>
+          <p class="cover-meta">12. Hafta · Kendini Tanıma · 40 dakika</p>
           <h1 id="cover-title">Değer <em>Pusulam</em></h1>
           <p class="cover-lede">Zor bir seçimle karşılaştığında sana ne yol gösterir?</p>
           <ul class="cover-route" aria-label="Ders akışı">
@@ -33,7 +41,7 @@
           <button id="start-tour" class="primary" type="button">Derse başla <span aria-hidden="true">→</span></button>
           <noscript><p>Derse başlamak için tarayıcınızda JavaScript’i etkinleştirin.</p></noscript>
         </div>
-        <img class="cover-art" src="gorseller/cizgi-roman/takim-1.webp" alt="Bir okul basketbol maçında potaya atış yapan öğrenci" width="520" height="520" fetchpriority="high">
+        <img class="cover-art" src="gorseller/kesfetme.webp" alt="Sınıfta değer kartlarını inceleyen öğrenci" width="900" height="507" fetchpriority="high">
       </div>
     </section>
 
@@ -80,23 +88,25 @@
             <section id="kesfetme" class="page apricot" role="tabpanel" aria-labelledby="tab-kesfetme">
               <header class="page-header">
                 <p class="page-meta"><span>01 / Keşfetme</span><span class="rule"></span><span>Sınıf + bireysel · 8 dk</span></p>
-                <h2 tabindex="-1">Değerler bize nasıl yol gösterir?</h2>
+                <h2 tabindex="-1"><span class="workshop-only">Değerlerini önem sırasına koy</span><span class="comic-only">Değerler bize nasıl yol gösterir?</span></h2>
               </header>
               <div class="page-content" tabindex="0" role="region" aria-label="Keşfetme etkinliği">
-                <div class="attachment">
-                  <a class="attachment-open" href="ekler/ek-2-1-1-olumlu-degerler.pdf" target="_blank" rel="noopener">
-                    <span>Ek 2.1.1 · Olumlu Değerler</span>
-                    <small>PDF’yi aç <span aria-hidden="true">→</span></small>
-                  </a>
-                  <a class="attachment-download" href="ekler/ek-2-1-1-olumlu-degerler.pdf" download aria-label="Ek 2.1.1 PDF dosyasını indir">↓ İndir</a>
-                </div>
-                <div class="brief">
-                  <span class="eyebrow">2 dk · Düşün</span>
-                  <p>Bir arkadaşının yaptığı hatayı başka kimse fark etmiyor. Ne yapacağına karar verirken sana hangi değer yol gösterir?</p>
-                  <p>Kişisel değerler, neyi önemli ve doğru bulduğumuzla ilgili ilkelerdir. Düşüncelerimize, sözlerimize ve davranışlarımıza yön verirler.</p>
+                <div class="discovery-tools">
+                  <div class="attachment">
+                    <a class="attachment-open" href="ekler/ek-2-1-1-olumlu-degerler.pdf" target="_blank" rel="noopener">
+                      <span>Ek 2.1.1 · Olumlu Değerler</span>
+                      <small>PDF’yi aç <span aria-hidden="true">→</span></small>
+                    </a>
+                    <a class="attachment-download" href="ekler/ek-2-1-1-olumlu-degerler.pdf" download aria-label="Ek 2.1.1 PDF dosyasını indir">↓ İndir</a>
+                  </div>
+                  <details class="brief discovery-prompt">
+                    <summary>2 dk · Düşün</summary>
+                    <p>Bir arkadaşının yaptığı hatayı başka kimse fark etmiyor. Ne yapacağına karar verirken sana hangi değer yol gösterir?</p>
+                    <p>Kişisel değerler, neyi önemli ve doğru bulduğumuzla ilgili ilkelerdir. Düşüncelerimize, sözlerimize ve davranışlarımıza yön verirler.</p>
+                  </details>
                 </div>
                 <div class="ranking-layout">
-                  <div>
+                  <div class="ranking-board">
                     <h3 id="ranking-title">3 dk · Değerlerini sırala</h3>
                     <p class="hint" id="ranking-help">Dokuz değeri noktalı tutamaçtan sürükle veya ↑ ↓ düğmelerini kullan. Senin için en önemli değer 1. sıraya gelsin.</p>
                     <ol id="ranking-list" class="ranking-list" role="list" aria-labelledby="ranking-title">
@@ -195,17 +205,19 @@
                   </a>
                   <a class="attachment-download" href="ekler/ek-2-1-2-karar-vermek.pdf" download aria-label="Ek 2.1.2 PDF dosyasını indir">↓ İndir</a>
                 </div>
-                <div class="brief">
-                  <span class="eyebrow">Örnek · Dürüstlük</span>
-                  <p>Kasiyer yanlışlıkla fazla para üstü verdi. Ne yaparsın? Bu kararın kime, nasıl bir etkisi olur?</p>
-                  <details>
-                    <summary>Örnek bir gerekçe göster</summary>
-                    <p>Fazla parayı iade ederim. Dürüst davranmış olurum ve kasiyerin hesabını düzeltmesine yardımcı olurum.</p>
-                  </details>
-                </div>
-                <div class="brief">
-                  <span class="eyebrow">Sınıfça tartışın</span>
-                  <p>Bir arkadaşın ödevini yetiştirememiş ve seninkini aynen teslim etmek istiyor. Ona nasıl yardım edebilirsin? Dürüstlük ve sorumluluğu birlikte gözeten bir seçenek öner.</p>
+                <div class="connection-cards">
+                  <div class="brief">
+                    <span class="eyebrow">Örnek · Dürüstlük</span>
+                    <p>Kasiyer yanlışlıkla fazla para üstü verdi. Ne yaparsın? Bu kararın kime, nasıl bir etkisi olur?</p>
+                    <details>
+                      <summary>Örnek bir gerekçe göster</summary>
+                      <p>Fazla parayı iade ederim. Dürüst davranmış olurum ve kasiyerin hesabını düzeltmesine yardımcı olurum.</p>
+                    </details>
+                  </div>
+                  <div class="brief">
+                    <span class="eyebrow">Sınıfça tartışın</span>
+                    <p>Bir arkadaşın ödevini yetiştirememiş ve seninkini aynen teslim etmek istiyor. Ona nasıl yardım edebilirsin? Dürüstlük ve sorumluluğu birlikte gözeten bir seçenek öner.</p>
+                  </div>
                 </div>
                 <div class="steps">
                   <div class="step"><b>3 dk · Örneği çöz</b><p>Kasada vereceğin kararı bir değerle gerekçelendir.</p></div>
@@ -229,110 +241,122 @@
                 </div>
                 <article id="case-1" class="scenario" data-scenario>
                   <h3>Şampiyonluk maçı</h3>
-                  <ol class="comic-strip" aria-label="Şampiyonluk maçı çizgi roman kareleri" role="list">
-                    <li>
-                      <figure>
-                        <img src="gorseller/cizgi-roman/takim-1.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
-                        <figcaption>Takımınız finale çıktı.</figcaption>
-                      </figure>
-                    </li>
-                    <li>
-                      <figure>
-                        <img src="gorseller/cizgi-roman/takim-2.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
-                        <figcaption>Arkadaşın İngilizce projesini senin yapmanı istiyor.</figcaption>
-                      </figure>
-                    </li>
-                    <li>
-                      <figure>
-                        <img src="gorseller/cizgi-roman/takim-3.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
-                        <figcaption>Geçer not alamazsa finalde oynayamayabilir.</figcaption>
-                      </figure>
-                    </li>
-                  </ol>
-                  <details class="scenario-text">
+                  <details class="scenario-text" open>
                     <summary>Senaryoyu metin olarak oku</summary>
                     <p>Basketbol takımınız finale çıktı. Takımın en iyi oyuncusu, İngilizce projesinden geçer not alamazsa maçta oynayamayabilir. Projeyi onun yerine yapmanı istiyor. Ne yaparsın?</p>
+                  </details>
+                  <details class="scenario-art">
+                    <summary>Çizgi roman karelerini aç</summary>
+                    <ol class="comic-strip" aria-label="Şampiyonluk maçı çizgi roman kareleri" role="list">
+                      <li>
+                        <figure>
+                          <img src="gorseller/cizgi-roman/takim-1.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                          <figcaption>Takımınız finale çıktı.</figcaption>
+                        </figure>
+                      </li>
+                      <li>
+                        <figure>
+                          <img src="gorseller/cizgi-roman/takim-2.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                          <figcaption>Arkadaşın İngilizce projesini senin yapmanı istiyor.</figcaption>
+                        </figure>
+                      </li>
+                      <li>
+                        <figure>
+                          <img src="gorseller/cizgi-roman/takim-3.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                          <figcaption>Geçer not alamazsa finalde oynayamayabilir.</figcaption>
+                        </figure>
+                      </li>
+                    </ol>
                   </details>
                 </article>
                 <article id="case-2" class="scenario" data-scenario hidden>
                   <h3>Eve nasıl dönersiniz?</h3>
-                  <ol class="comic-strip" aria-label="Eve nasıl dönersiniz? çizgi roman kareleri" role="list">
-                    <li>
-                      <figure>
-                        <img src="gorseller/cizgi-roman/eve-donus-1.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
-                        <figcaption>Okul partisi bitti. Eve dönmeye hazırlanıyorsunuz.</figcaption>
-                      </figure>
-                    </li>
-                    <li>
-                      <figure>
-                        <img src="gorseller/cizgi-roman/eve-donus-2.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
-                        <figcaption>Bir öğrenci ikinizi arabayla eve bırakmayı teklif ediyor.</figcaption>
-                      </figure>
-                    </li>
-                    <li>
-                      <figure>
-                        <img src="gorseller/cizgi-roman/eve-donus-3.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
-                        <figcaption>Onun alkol almış olabileceğinden şüpheleniyorsunuz.</figcaption>
-                      </figure>
-                    </li>
-                  </ol>
-                  <details class="scenario-text">
+                  <details class="scenario-text" open>
                     <summary>Senaryoyu metin olarak oku</summary>
                     <p>Bir okul partisinin sonunda, beğendiğin bir öğrenci seni ve arkadaşını arabayla eve bırakmayı teklif ediyor. O akşam alkol almış olabileceğini düşünüyorsun. Nasıl bir karar verirsin ve bunu nasıl söylersin?</p>
+                  </details>
+                  <details class="scenario-art">
+                    <summary>Çizgi roman karelerini aç</summary>
+                    <ol class="comic-strip" aria-label="Eve nasıl dönersiniz? çizgi roman kareleri" role="list">
+                      <li>
+                        <figure>
+                          <img src="gorseller/cizgi-roman/eve-donus-1.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                          <figcaption>Okul partisi bitti. Eve dönmeye hazırlanıyorsunuz.</figcaption>
+                        </figure>
+                      </li>
+                      <li>
+                        <figure>
+                          <img src="gorseller/cizgi-roman/eve-donus-2.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                          <figcaption>Bir öğrenci ikinizi arabayla eve bırakmayı teklif ediyor.</figcaption>
+                        </figure>
+                      </li>
+                      <li>
+                        <figure>
+                          <img src="gorseller/cizgi-roman/eve-donus-3.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                          <figcaption>Onun alkol almış olabileceğinden şüpheleniyorsunuz.</figcaption>
+                        </figure>
+                      </li>
+                    </ol>
                   </details>
                 </article>
                 <article id="case-3" class="scenario" data-scenario hidden>
                   <h3>Habersiz bırakılan arkadaş</h3>
-                  <ol class="comic-strip" aria-label="Habersiz bırakılan arkadaş çizgi roman kareleri" role="list">
-                    <li>
-                      <figure>
-                        <img src="gorseller/cizgi-roman/dislanma-1.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
-                        <figcaption>Hepiniz aynı arkadaş grubundasınız.</figcaption>
-                      </figure>
-                    </li>
-                    <li>
-                      <figure>
-                        <img src="gorseller/cizgi-roman/dislanma-2.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
-                        <figcaption>Bazı arkadaşların buluşma planını ondan gizliyor.</figcaption>
-                      </figure>
-                    </li>
-                    <li>
-                      <figure>
-                        <img src="gorseller/cizgi-roman/dislanma-3.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
-                        <figcaption>Onun grupta olmasını istiyorsun. Ne söyleyeceksin?</figcaption>
-                      </figure>
-                    </li>
-                  </ol>
-                  <details class="scenario-text">
+                  <details class="scenario-text" open>
                     <summary>Senaryoyu metin olarak oku</summary>
                     <p>Arkadaş grubunda sessiz ve farklı giyinen biri var. Diğerleri onu dışlamaya ve buluşmaları ondan gizlemeye başladı. Onun grupta olmasından memnunsun. Ne yaparsın ve arkadaşlarına ne söylersin?</p>
+                  </details>
+                  <details class="scenario-art">
+                    <summary>Çizgi roman karelerini aç</summary>
+                    <ol class="comic-strip" aria-label="Habersiz bırakılan arkadaş çizgi roman kareleri" role="list">
+                      <li>
+                        <figure>
+                          <img src="gorseller/cizgi-roman/dislanma-1.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                          <figcaption>Hepiniz aynı arkadaş grubundasınız.</figcaption>
+                        </figure>
+                      </li>
+                      <li>
+                        <figure>
+                          <img src="gorseller/cizgi-roman/dislanma-2.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                          <figcaption>Bazı arkadaşların buluşma planını ondan gizliyor.</figcaption>
+                        </figure>
+                      </li>
+                      <li>
+                        <figure>
+                          <img src="gorseller/cizgi-roman/dislanma-3.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                          <figcaption>Onun grupta olmasını istiyorsun. Ne söyleyeceksin?</figcaption>
+                        </figure>
+                      </li>
+                    </ol>
                   </details>
                 </article>
                 <article id="case-4" class="scenario" data-scenario hidden>
                   <h3>Kalabalık kantin</h3>
-                  <ol class="comic-strip" aria-label="Kalabalık kantin çizgi roman kareleri" role="list">
-                    <li>
-                      <figure>
-                        <img src="gorseller/cizgi-roman/kantin-1.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
-                        <figcaption>Teneffüste okul kantini kalabalık.</figcaption>
-                      </figure>
-                    </li>
-                    <li>
-                      <figure>
-                        <img src="gorseller/cizgi-roman/kantin-2.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
-                        <figcaption>Arkadaşının bir ürünü ödemeden cebine koyduğunu görüyorsun.</figcaption>
-                      </figure>
-                    </li>
-                    <li>
-                      <figure>
-                        <img src="gorseller/cizgi-roman/kantin-3.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
-                        <figcaption>Senden bu durumu kimseye söylememeni istiyor.</figcaption>
-                      </figure>
-                    </li>
-                  </ol>
-                  <details class="scenario-text">
+                  <details class="scenario-text" open>
                     <summary>Senaryoyu metin olarak oku</summary>
                     <p>Bir arkadaşının kantinden bir şeyleri ödemeden cebine koyduğunu gördün. Kimseye söylememeni istiyor. Arkadaşlığınızın zarar görmesinden endişelisin. Ne yaparsın?</p>
+                  </details>
+                  <details class="scenario-art">
+                    <summary>Çizgi roman karelerini aç</summary>
+                    <ol class="comic-strip" aria-label="Kalabalık kantin çizgi roman kareleri" role="list">
+                      <li>
+                        <figure>
+                          <img src="gorseller/cizgi-roman/kantin-1.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                          <figcaption>Teneffüste okul kantini kalabalık.</figcaption>
+                        </figure>
+                      </li>
+                      <li>
+                        <figure>
+                          <img src="gorseller/cizgi-roman/kantin-2.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                          <figcaption>Arkadaşının bir ürünü ödemeden cebine koyduğunu görüyorsun.</figcaption>
+                        </figure>
+                      </li>
+                      <li>
+                        <figure>
+                          <img src="gorseller/cizgi-roman/kantin-3.webp" alt="" width="520" height="520" loading="lazy" decoding="async">
+                          <figcaption>Senden bu durumu kimseye söylememeni istiyor.</figcaption>
+                        </figure>
+                      </li>
+                    </ol>
                   </details>
                 </article>
                 <div class="comic-question">

@@ -68,7 +68,27 @@ button:disabled { cursor: default; }
   white-space: nowrap;
 }
 .pill:hover { background: #ffecd0; }
-.progress { margin-left: auto; background: var(--ink); color: #fff7df; }
+.progress { background: var(--ink); color: #fff7df; }
+.view-switcher {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  font-size: .76rem;
+  font-weight: 760;
+}
+.view-switcher select {
+  max-width: 100%;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+}
+[data-view="comic"] .workshop-only,
+[data-view="workshop"] .comic-only { display: none; }
 
 .cover {
   display: grid;
@@ -355,6 +375,7 @@ summary { cursor: pointer; font-weight: 750; }
 .brief p + p { margin-top: 6px; }
 .brief details { margin-top: 7px; color: var(--accent-dark); }
 .brief details p { margin-top: 4px; color: var(--ink); }
+.discovery-prompt summary { margin-bottom: 3px; color: var(--accent-dark); font-size: .82rem; }
 .eyebrow, .step b { display: block; margin-bottom: 4px; color: var(--accent-dark); font-size: .78rem; font-weight: 800; }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
 .step { padding: 9px 10px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent-soft); font-size: .82rem; }
@@ -453,6 +474,11 @@ summary { cursor: pointer; font-weight: 750; }
 .scenario-buttons button:hover { background: var(--accent-soft); }
 .scenario-buttons button[aria-pressed="true"] { background: #9d3927; color: #fff9e5; }
 .scenario h3 { margin: 0 0 7px; color: var(--ink); font-size: clamp(1.15rem, 2.3vw, 1.7rem); font-weight: 900; }
+.scenario { display: flex; flex-direction: column; }
+[data-view="comic"] .scenario-art { order: 1; }
+[data-view="comic"] .scenario-art > summary { display: none; }
+[data-view="comic"] .scenario-text { order: 2; }
+[data-view="workshop"] .scenario-art > summary { margin: 0 0 8px; }
 .comic-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -559,6 +585,9 @@ textarea::placeholder { color: #776873; }
   .brand { font-size: .88rem; gap: 5px; }
   .brand span { width: 24px; height: 24px; font-size: 1rem; }
   .pill, .progress { padding: 4px 6px; font-size: .68rem; }
+  .progress { margin-left: auto; }
+  .view-switcher { flex: 1 0 100%; order: 1; margin: 2px 0 0; }
+  .view-switcher select { min-height: 34px; }
   .cover-card { grid-template-columns: 1fr; box-shadow: 4px 4px 0 var(--ink); }
   .cover-art { height: 190px; border-left: 0; border-top: 2px solid var(--ink); object-position: 50% 30%; }
   .book { width: 96vw; box-shadow: 3px 3px 0 var(--ink); }
