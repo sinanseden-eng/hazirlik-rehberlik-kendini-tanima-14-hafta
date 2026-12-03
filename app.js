@@ -5,13 +5,6 @@ const lesson = document.querySelector("#lesson");
 const home = document.querySelector("#home");
 const start = document.querySelector("#start-tour");
 const progress = document.querySelector("#progress");
-const viewPicker = document.querySelector("#site-view");
-const viewKey = "deger-pusulam-gorunum";
-const coverArt = document.querySelector(".cover-art");
-const themeColor = document.querySelector('meta[name="theme-color"]');
-const discoveryPrompt = document.querySelector(".discovery-prompt");
-const scenarioArt = document.querySelectorAll(".scenario-art");
-const scenarioText = document.querySelectorAll(".scenario-text");
 const tablist = document.querySelector(".tabs");
 const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
 const pages = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
@@ -34,38 +27,6 @@ const timers = tabs.map((tab) => {
 let current = 0;
 let deadline = null;
 let tick = null;
-
-function applyView(view) {
-  const isComic = view === "comic";
-  const activeView = isComic ? "comic" : "workshop";
-  document.documentElement.dataset.view = activeView;
-  viewPicker.value = activeView;
-  themeColor.content = isComic ? "#ffd468" : "#104846";
-  coverArt.src = isComic ? "gorseller/cizgi-roman/takim-1.webp" : "gorseller/kesfetme.webp";
-  coverArt.alt = isComic
-    ? "Bir okul basketbol maçında potaya atış yapan öğrenci"
-    : "Sınıfta değer kartlarını inceleyen öğrenci";
-  discoveryPrompt.open = isComic;
-  scenarioArt.forEach((panel) => { panel.open = isComic; });
-  scenarioText.forEach((panel) => { panel.open = !isComic; });
-}
-
-let savedView = null;
-try {
-  savedView = localStorage.getItem(viewKey);
-} catch {
-  // Selection still works when storage is blocked.
-}
-applyView(savedView);
-
-viewPicker.addEventListener("change", () => {
-  applyView(viewPicker.value);
-  try {
-    localStorage.setItem(viewKey, viewPicker.value);
-  } catch {
-    // The new view remains active for this page.
-  }
-});
 
 function renderTimer() {
   const { duration, remaining } = timers[current];
