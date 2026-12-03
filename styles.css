@@ -314,6 +314,30 @@ summary { cursor: pointer; font-weight: 750; }
   line-height: 1.52;
 }
 .page-content h3 { margin: 12px 0 7px; font-size: 1rem; color: var(--accent-dark); }
+.activity-footer {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.activity-footer p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 2px 8px;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--accent-dark);
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: .75rem;
+  text-align: right;
+}
+.activity-footer span { font-size: .69rem; }
 .attachment {
   display: inline-flex;
   max-width: 100%;
